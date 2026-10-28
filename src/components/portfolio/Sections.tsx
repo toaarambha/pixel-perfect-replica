@@ -354,5 +354,3 @@ export function ContactInvite() {
     </Section>
   );
 }
-
-export { about, professionalFocus, resourceCategories, resources };
