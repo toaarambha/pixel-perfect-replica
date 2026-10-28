@@ -66,28 +66,28 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.006 270);
-  --heading: oklch(0.27 0.05 260);
+  --background: oklch(1 0 0); /* #FFFFFF */
+  --foreground: oklch(0.274 0.008 260); /* #25282D */
+  --heading: oklch(0.281 0.046 256); /* #18283F */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.006 270);
+  --card-foreground: oklch(0.274 0.008 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.006 270);
-  --primary: oklch(0.27 0.05 260);
+  --popover-foreground: oklch(0.274 0.008 260);
+  --primary: oklch(0.281 0.046 256); /* #18283F */
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.973 0.006 95);
-  --secondary-foreground: oklch(0.27 0.05 260);
-  --muted: oklch(0.973 0.006 95);
-  --muted-foreground: oklch(0.5 0.012 260);
-  --accent: oklch(0.57 0.045 75);
+  --secondary: oklch(0.968 0.004 95); /* #F7F5F0 warm ivory */
+  --secondary-foreground: oklch(0.281 0.046 256);
+  --muted: oklch(0.968 0.004 95);
+  --muted-foreground: oklch(0.515 0.009 260); /* #696D73 */
+  --accent: oklch(0.575 0.048 75); /* #927B58 muted bronze */
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.915 0.005 106);
-  --input: oklch(0.88 0.005 106);
-  --ring: oklch(0.27 0.05 260);
+  --border: oklch(0.918 0.004 95); /* #E6E4DE */
+  --input: oklch(0.918 0.004 95);
+  --ring: oklch(0.281 0.046 256);
   --font-serif: "Source Serif 4", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
 @layer base {
@@ -104,8 +104,8 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { font-family: var(--font-sans); line-height: 1.7; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--font-serif); color: var(--color-heading); font-weight: 500; line-height: 1.15; }
-  section[id] { scroll-margin-top: 5rem; }
+  h1, h2, h3 { font-family: var(--font-serif); color: var(--color-heading); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+  section[id] { scroll-margin-top: 5.5rem; }
   :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -114,7 +114,7 @@
 }
 
 @utility eyebrow {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-accent);
@@ -123,6 +123,17 @@
 
 @utility container-page {
   margin-inline: auto;
-  max-width: 1160px;
-  padding-inline: 1.5rem;
+  max-width: 1180px;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+@utility heading-hero {
+  font-size: clamp(2.625rem, 7vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+@utility heading-section {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.12;
 }
