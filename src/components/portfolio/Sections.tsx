@@ -292,7 +292,8 @@ export function ContactSection() {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const v = Object.fromEntries(["name", "email", "subject", "message"].map((k) => [k, String(f.get(k) ?? "").trim()]));
+    const g = (k: string) => String(f.get(k) ?? "").trim();
+    const v = { name: g("name"), email: g("email"), subject: g("subject"), message: g("message") };
     const errs: Errors = {};
     if (!v.name) errs.name = "Please enter your name.";
     if (!v.email) errs.email = "Please enter your email.";
