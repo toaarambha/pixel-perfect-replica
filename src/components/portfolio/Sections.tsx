@@ -1,11 +1,13 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowRight, Users, HeartHandshake, Globe, ClipboardCheck, MonitorSmartphone, Landmark,
-  Mail, Facebook, MapPin, Menu, X, Linkedin, User, ExternalLink,
+  Mail, Facebook, MapPin, Linkedin, User, ExternalLink,
 } from "lucide-react";
 import {
-  profile, themes, about, expertise, career, training, resourceCategories, researchInterests,
-  resources, leadership, philosophy, contact, nav, type Resource,
+  profile, heroFootnote, profileSummary, about, professionalFocus, expertise, career, training,
+  resourceCategories, researchInterests, publications, resources, leadership, philosophy, contact,
+  type Resource,
 } from "@/data/portfolioData";
 
 const iconMap = {
@@ -14,89 +16,45 @@ const iconMap = {
 };
 
 const btnPrimary =
-  "inline-flex min-h-11 items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary/90";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary/90";
 const btnSecondary =
-  "inline-flex min-h-11 items-center gap-2 rounded-sm border border-primary/30 px-6 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:border-primary hover:bg-secondary";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-primary/30 px-6 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:border-primary hover:bg-secondary";
 
 export function SectionHeading({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: string }) {
   return (
     <div className="mb-12 max-w-2xl">
       {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-      <h2 className="text-4xl md:text-[2.75rem]">{title}</h2>
+      <h2 className="heading-section">{title}</h2>
       {intro && <p className="mt-5 text-lg text-muted-foreground">{intro}</p>}
     </div>
   );
 }
 
-function Section({ id, children, alt }: { id: string; children: ReactNode; alt?: boolean }) {
+function Section({ id, children, alt, dark }: { id?: string; children: ReactNode; alt?: boolean; dark?: boolean }) {
   return (
-    <section id={id} className={`border-t border-border py-20 md:py-28 ${alt ? "bg-secondary" : ""}`}>
+    <section
+      id={id}
+      className={`border-t border-border py-16 md:py-24 lg:py-28 ${alt ? "bg-secondary" : ""} ${dark ? "bg-primary text-primary-foreground" : ""}`}
+    >
       <div className="container-page">{children}</div>
     </section>
   );
 }
 
-export function Header() {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    nav.forEach((n) => { const el = document.getElementById(n.id); if (el) obs.observe(el); });
-    return () => obs.disconnect();
-  }, []);
-  const link = (id: string, label: string, mobile = false) => (
-    <a
-      key={id}
-      href={`#${id}`}
-      onClick={() => setOpen(false)}
-      aria-current={active === id ? "true" : undefined}
-      className={`transition-colors duration-200 hover:text-primary ${mobile ? "block py-3 text-base" : "border-b py-1 text-sm"} ${
-        active === id ? "border-primary font-semibold text-primary" : "border-transparent text-muted-foreground"
-      }`}
-    >
-      {label}
-    </a>
-  );
-  return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between">
-        <a href="#home" className="font-serif text-xl text-heading">{profile.name}</a>
-        <nav aria-label="Main" className="hidden gap-7 lg:flex">{nav.map((n) => link(n.id, n.label))}</nav>
-        <button
-          className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="container-page border-t border-border pb-4 lg:hidden">
-          {nav.map((n) => link(n.id, n.label, true))}
-        </nav>
-      )}
-    </header>
-  );
-}
-
 export function Hero() {
   return (
-    <section id="home" className="pt-16 md:pt-24">
-      <div className="container-page grid items-center gap-12 pb-16 md:grid-cols-[1.2fr_1fr] md:pb-24">
+    <section aria-labelledby="hero-heading" className="pt-14 md:pt-20 lg:pt-24">
+      <div className="container-page grid items-center gap-12 pb-14 md:grid-cols-[1.25fr_1fr] md:pb-20 lg:pb-24">
         <div>
           <p className="eyebrow mb-6">{profile.eyebrow}</p>
-          <h1 className="text-5xl md:text-7xl">{profile.name}</h1>
+          <h1 id="hero-heading" className="heading-hero">{profile.name}</h1>
           <p className="mt-5 font-serif text-xl italic text-heading md:text-2xl">{profile.headline}</p>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">{profile.intro}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#about" className={btnPrimary}>Explore My Work <ArrowRight className="h-4 w-4" /></a>
+          <p className="mt-4 max-w-xl text-muted-foreground">{profile.intro2}</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link to="/experience" className={btnPrimary}>Explore My Experience <ArrowRight className="h-4 w-4" /></Link>
             {profile.cvUrl ? (
-              <a href={profile.cvUrl} download className={btnSecondary}>Download CV</a>
+              <a href={profile.cvUrl} download className={btnSecondary}>Download My CV</a>
             ) : (
               <span className={`${btnSecondary} cursor-not-allowed opacity-60`} aria-disabled="true" title="CV will be available soon">
                 CV available soon
@@ -107,107 +65,174 @@ export function Hero() {
             <MapPin className="h-4 w-4" /> {profile.location}
           </p>
         </div>
-        <div className="mx-auto w-full max-w-sm">
+        <div className="mx-auto w-full max-w-sm md:max-w-none">
           {profile.portraitUrl ? (
-            <img src={profile.portraitUrl} alt={`Portrait of ${profile.name}`} width={480} height={600} className="aspect-[4/5] w-full object-cover grayscale-[15%]" />
+            <img src={profile.portraitUrl} alt={`Portrait of ${profile.name}`} width={480} height={600} className="aspect-[4/5] w-full object-cover" />
           ) : (
-            <div className="flex aspect-[4/5] w-full flex-col items-center justify-center border border-border bg-secondary text-muted-foreground" role="img" aria-label="Portrait placeholder">
+            <div className="flex aspect-[4/5] w-full flex-col items-center justify-center border border-border bg-secondary text-muted-foreground" role="img" aria-label="Portrait of Sejan Kapri to be added">
               <User className="h-16 w-16 stroke-1" />
               <span className="mt-3 font-serif text-5xl text-heading/20">SK</span>
             </div>
           )}
         </div>
       </div>
-      <div className="border-t border-border bg-secondary">
-        <ul className="container-page grid gap-4 py-6 text-center sm:grid-cols-3">
-          {themes.map((t) => (
-            <li key={t} className="font-serif text-lg text-heading">{t}</li>
-          ))}
-        </ul>
+      <div className="border-t border-border">
+        <p className="container-page py-5 text-center text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {heroFootnote.join(" / ")}
+        </p>
       </div>
     </section>
   );
 }
 
-export function AboutSection() {
+export function ProfileSection() {
   return (
-    <Section id="about">
-      <SectionHeading eyebrow="About Me" title="Education, research, and leadership." />
+    <Section id="profile">
+      <SectionHeading eyebrow={profileSummary.label} title={profileSummary.heading} />
       <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-5 text-lg">
-          {about.bio.map((p, i) => <p key={i}>{p}</p>)}
-          <a href="#experience" className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
-            View Career Journey <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
-        <dl className="divide-y divide-border border-y border-border">
-          {about.details.map((d) => (
-            <div key={d.label} className="py-4">
-              <dt className="text-xs font-semibold uppercase tracking-widest text-accent">{d.label}</dt>
-              <dd className="mt-1">{d.value}</dd>
-            </div>
+        <p className="max-w-2xl text-lg">{profileSummary.intro}</p>
+        <ul className="divide-y divide-border border-y border-border">
+          {profileSummary.themes.map((t) => (
+            <li key={t} className="py-3.5 font-serif text-lg text-heading">{t}</li>
           ))}
-        </dl>
+        </ul>
       </div>
     </Section>
+  );
+}
+
+export function ExpertiseGrid() {
+  return (
+    <div className="grid gap-x-12 sm:grid-cols-2">
+      {expertise.map((e, i) => {
+        const Icon = iconMap[e.icon];
+        return (
+          <article key={e.title} className="border-t border-border py-8">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="font-serif text-2xl text-accent" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <Icon className="h-5 w-5 stroke-[1.5] text-muted-foreground" aria-hidden="true" />
+            </div>
+            <h3 className="mt-4 text-[1.375rem]">{e.title}</h3>
+            <p className="mt-3 text-muted-foreground">{e.description}</p>
+          </article>
+        );
+      })}
+    </div>
   );
 }
 
 export function ExpertiseSection() {
   return (
     <Section id="expertise" alt>
-      <SectionHeading eyebrow="Expertise" title="Areas of Expertise" intro="My professional work brings together social sciences, classroom practice, teacher development, research, and educational leadership." />
-      <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-        {expertise.map((e) => {
-          const Icon = iconMap[e.icon];
-          return (
-            <article key={e.title} className="bg-background p-8">
-              <Icon className="h-6 w-6 stroke-[1.5] text-accent" aria-hidden="true" />
-              <h3 className="mt-5 text-[1.375rem]">{e.title}</h3>
-              <p className="mt-3 text-muted-foreground">{e.description}</p>
-            </article>
-          );
-        })}
-      </div>
+      <SectionHeading eyebrow="Expertise" title="Areas of Expertise" intro="Professional work across social sciences, classroom practice, teacher development, research, and educational leadership." />
+      <ExpertiseGrid />
     </Section>
   );
 }
 
-export function CareerTimeline() {
+export function CareerTimeline({ limit }: { limit?: number }) {
+  const entries = limit ? career.slice(0, limit) : career;
   return (
-    <Section id="experience">
-      <SectionHeading eyebrow="Experience" title="Career Journey" intro="A professional journey across teaching, academic coordination, school administration, and institutional leadership." />
-      <ol className="relative max-w-3xl border-l border-border">
-        {career.map((c, i) => (
+    <>
+      <ol className="relative border-l border-border">
+        {entries.map((c, i) => (
           <li key={i} className="relative pb-10 pl-8 last:pb-0">
             <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border-2 border-primary bg-background" aria-hidden="true" />
-            <p className="text-sm font-semibold text-accent">{c.dates ?? <span className="font-normal italic text-muted-foreground">Details to be updated</span>}</p>
-            <h3 className="mt-1 text-2xl">{c.position}</h3>
-            <p className="mt-1 text-muted-foreground">{c.institution}</p>
-            {c.description && <p className="mt-2 text-sm">{c.description}</p>}
+            <div className="md:grid md:grid-cols-[10rem_1fr] md:gap-8">
+              <p className="text-sm font-semibold text-accent">
+                {c.dates ?? <span className="font-normal italic text-muted-foreground">Dates not specified</span>}
+              </p>
+              <div className="mt-1 md:mt-0">
+                <h3 className="text-2xl">{c.position}</h3>
+                <p className="mt-1 text-muted-foreground">{c.institution}</p>
+                {c.description && <p className="mt-2 text-sm">{c.description}</p>}
+              </div>
+            </div>
           </li>
         ))}
       </ol>
       <p className="mt-10 text-sm text-muted-foreground">Dates are shown as listed in the CV and may use the Bikram Sambat or Gregorian calendar.</p>
+    </>
+  );
+}
+
+export function CareerPreview() {
+  return (
+    <Section id="experience">
+      <SectionHeading eyebrow="Experience" title="Career Journey" intro="A professional journey across teaching, academic coordination, school administration, and educational leadership." />
+      <CareerTimeline limit={4} />
+      <Link to="/experience" className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+        View all experience <ArrowRight className="h-4 w-4" />
+      </Link>
     </Section>
   );
 }
 
-export function TrainingSection() {
+export function TrainingBlocks() {
+  return (
+    <div className="grid gap-x-12 md:grid-cols-2">
+      {training.map((t, i) => (
+        <article key={t.title} className="border-t border-border py-8">
+          <div className="flex items-baseline justify-between gap-4">
+            <p className="eyebrow">{t.kind}</p>
+            <span className="font-serif text-lg text-accent" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <h3 className="mt-4 text-2xl">{t.title}</h3>
+          <p className="mt-2 text-sm font-semibold">
+            {t.role}
+            {t.organization && <span className="font-normal text-muted-foreground"> · {t.organization}</span>}
+          </p>
+          <p className="mt-3 text-muted-foreground">{t.description}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function TrainingPreview() {
   return (
     <Section id="training" alt>
-      <SectionHeading eyebrow="Training & Research" title="Training, Facilitation & Research" intro="Professional engagement in teacher development, educational facilitation, pedagogy, and research." />
-      <div className="grid gap-6 md:grid-cols-2">
-        {training.map((t) => (
-          <article key={t.title} className="border-t-2 border-primary bg-background p-8">
-            <p className="eyebrow">{t.kind}</p>
-            <h3 className="mt-3 text-2xl">{t.title}</h3>
-            <p className="mt-2 text-sm font-semibold">{t.role}{t.organization && <span className="font-normal text-muted-foreground"> · {t.organization}</span>}</p>
-            <p className="mt-3 text-muted-foreground">{t.description}</p>
-          </article>
-        ))}
-      </div>
+      <SectionHeading eyebrow="Training & Research" title="Supporting educators and educational practice." intro="Professional engagement in teacher development, educational facilitation, pedagogy, and research." />
+      <TrainingBlocks />
+      <Link to="/research" className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+        More on training & research <ArrowRight className="h-4 w-4" />
+      </Link>
     </Section>
+  );
+}
+
+export function ResearchInterestsPanel() {
+  return (
+    <div className="bg-secondary p-8">
+      <h3 className="text-2xl">Research Interests</h3>
+      <ul className="mt-5 space-y-3">
+        {researchInterests.map((r) => (
+          <li key={r} className="flex gap-3"><span className="mt-3 h-px w-4 shrink-0 bg-accent" aria-hidden="true" />{r}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function PublicationsList() {
+  if (!publications.length) return null;
+  return (
+    <ul className="divide-y divide-border border-y border-border">
+      {publications.map((p) => (
+        <li key={p.title} className="py-6">
+          <h3 className="text-xl">{p.title}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{p.authors.join(", ")} · {p.year} · {p.venue}</p>
+          {p.summary && <p className="mt-2 text-muted-foreground">{p.summary}</p>}
+          {(p.url || p.doi || p.pdfUrl) && (
+            <p className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-primary">
+              {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">View <ExternalLink className="h-3.5 w-3.5" /></a>}
+              {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">DOI <ExternalLink className="h-3.5 w-3.5" /></a>}
+              {p.pdfUrl && <a href={p.pdfUrl} download className="inline-flex items-center gap-1 hover:underline">PDF</a>}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -222,49 +247,18 @@ export function ResourceCard({ r }: { r: Resource }) {
   );
 }
 
-export function ResearchSection() {
-  return (
-    <Section id="resources">
-      <SectionHeading eyebrow="Resources" title="Research & Resources" intro="A space for academic writing, educational resources, research interests, and professional contributions." />
-      <div className="grid gap-12 md:grid-cols-[1fr_1.3fr]">
-        <div className="bg-secondary p-8">
-          <h3 className="text-2xl">Research Interests</h3>
-          <ul className="mt-5 space-y-3">
-            {researchInterests.map((r) => (
-              <li key={r} className="flex gap-3"><span className="mt-3 h-px w-4 shrink-0 bg-accent" aria-hidden="true" />{r}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <ul className="flex flex-wrap gap-2">
-            {resourceCategories.map((c) => (
-              <li key={c} className="border border-border px-3 py-1.5 text-sm text-muted-foreground">{c}</li>
-            ))}
-          </ul>
-          {resources.length ? (
-            <div className="mt-8 grid gap-4">{resources.map((r) => <ResourceCard key={r.url} r={r} />)}</div>
-          ) : (
-            <div className="mt-8 border border-dashed border-border p-8">
-              <h3 className="text-xl">Resources coming soon</h3>
-              <p className="mt-2 text-muted-foreground">Publications, articles, presentations, and teacher training materials will be shared here as they become available.</p>
-            </div>
-          )}
-        </div>
-      </div>
-    </Section>
-  );
-}
-
 export function LeadershipSection() {
   return (
-    <Section id="leadership" alt>
+    <Section id="leadership">
       <SectionHeading eyebrow="Service" title="Leadership & Community Service" />
       <ul className="grid gap-6 md:grid-cols-2">
         {leadership.map((l) => (
-          <li key={l.organization} className="border-l-2 border-accent bg-background p-6">
+          <li key={l.organization} className="border-l-2 border-accent bg-secondary p-6">
             <h3 className="text-2xl">{l.role}</h3>
             <p className="mt-1 text-muted-foreground">{l.organization}</p>
-            {l.dates && <p className="mt-2 text-sm font-semibold text-accent">{l.dates}</p>}
+            <p className="mt-2 text-sm font-semibold text-accent">
+              {l.dates ?? <span className="font-normal italic text-muted-foreground">Dates not specified</span>}
+            </p>
           </li>
         ))}
       </ul>
@@ -274,10 +268,10 @@ export function LeadershipSection() {
 
 export function PhilosophySection() {
   return (
-    <section aria-labelledby="approach" className="border-t border-border py-20 md:py-28">
+    <section aria-labelledby="approach" className="border-t border-border bg-secondary py-16 md:py-24 lg:py-28">
       <div className="container-page max-w-3xl text-center">
         <p className="eyebrow">Philosophy</p>
-        <h2 id="approach" className="mt-3 text-4xl">Approach to Education</h2>
+        <h2 id="approach" className="heading-section mt-3">Approach to Education</h2>
         <p className="mt-8 font-serif text-xl leading-relaxed text-heading md:text-2xl">{philosophy}</p>
       </div>
     </section>
@@ -286,7 +280,7 @@ export function PhilosophySection() {
 
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
-export function ContactSection() {
+export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [opened, setOpened] = useState(false);
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -318,50 +312,45 @@ export function ContactSection() {
     </div>
   );
   return (
-    <Section id="contact" alt>
-      <div className="grid gap-12 md:grid-cols-2">
-        <div>
-          <SectionHeading eyebrow="Contact" title="Let's Connect" intro="For professional communication, educational collaboration, training opportunities, or academic discussions, please feel free to get in touch." />
-          <ul className="space-y-4">
-            <li><a href={`mailto:${contact.email}`} className="inline-flex items-center gap-3 text-primary hover:underline"><Mail className="h-5 w-5" />{contact.email}</a></li>
-            <li><a href={contact.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-primary hover:underline"><Facebook className="h-5 w-5" />Facebook profile</a></li>
-            {contact.linkedin && <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-primary hover:underline"><Linkedin className="h-5 w-5" />LinkedIn profile</a></li>}
-            <li className="inline-flex items-center gap-3 text-muted-foreground"><MapPin className="h-5 w-5" />{profile.location}</li>
-          </ul>
-        </div>
-        <form noValidate onSubmit={onSubmit} className="space-y-5 border border-border bg-background p-6 md:p-8">
-          {field("name", "Name")}
-          {field("email", "Email", "email")}
-          {field("subject", "Subject")}
-          {field("message", "Message", "textarea")}
-          <button type="submit" className={btnPrimary}>Open in email app <ArrowRight className="h-4 w-4" /></button>
-          <p className="text-sm text-muted-foreground" role="status">
-            {opened
-              ? "Your email app should now open with this message. Please press send there to deliver it."
-              : "Submitting opens your email application with the message ready to send."}
-          </p>
-        </form>
-      </div>
-    </Section>
+    <form noValidate onSubmit={onSubmit} className="space-y-5 border border-border bg-background p-6 md:p-8">
+      {field("name", "Name")}
+      {field("email", "Email", "email")}
+      {field("subject", "Subject")}
+      {field("message", "Message", "textarea")}
+      <button type="submit" className={btnPrimary}>Open in email app <ArrowRight className="h-4 w-4" /></button>
+      <p className="text-sm text-muted-foreground" role="status">
+        {opened
+          ? "Your email app should now open with this message. Please press send there to deliver it."
+          : "Submitting opens your email application with the message ready to send."}
+      </p>
+    </form>
   );
 }
 
-export function Footer() {
-  const links = [["home", "Home"], ["about", "About"], ["experience", "Experience"], ["resources", "Resources"], ["contact", "Contact"]];
+export function ContactDetails() {
   return (
-    <footer className="border-t border-border py-12">
-      <div className="container-page flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="font-serif text-xl text-heading">{profile.name}</p>
-          <p className="text-sm text-muted-foreground">Education · Research · Leadership</p>
-        </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          {links.map(([id, l]) => <a key={id} href={`#${id}`} className="text-muted-foreground hover:text-primary">{l}</a>)}
-          <a href={`mailto:${contact.email}`} className="text-muted-foreground hover:text-primary">Email</a>
-          <a href={contact.facebook} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary">Facebook</a>
-        </nav>
+    <ul className="space-y-4">
+      <li><a href={`mailto:${contact.email}`} className="inline-flex items-center gap-3 text-primary hover:underline"><Mail className="h-5 w-5" />{contact.email}</a></li>
+      <li><a href={contact.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-primary hover:underline"><Facebook className="h-5 w-5" />Facebook profile</a></li>
+      {contact.linkedin && <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-primary hover:underline"><Linkedin className="h-5 w-5" />LinkedIn profile</a></li>}
+      <li className="inline-flex items-center gap-3 text-muted-foreground"><MapPin className="h-5 w-5" />{profile.location}</li>
+    </ul>
+  );
+}
+
+export function ContactInvite() {
+  return (
+    <Section dark>
+      <div className="max-w-2xl">
+        <p className="eyebrow">Contact</p>
+        <h2 className="heading-section mt-3 text-primary-foreground">Let's Connect</h2>
+        <p className="mt-5 text-lg text-primary-foreground/80">
+          For professional communication, educational collaboration, training opportunities, or academic discussions, please get in touch.
+        </p>
+        <Link to="/contact" className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:bg-primary-foreground/90">
+          Get in touch <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
-      <p className="container-page mt-8 text-xs text-muted-foreground">© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-    </footer>
+    </Section>
   );
 }

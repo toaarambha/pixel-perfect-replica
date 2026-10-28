@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Header, Hero, AboutSection, ExpertiseSection, CareerTimeline, TrainingSection,
-  ResearchSection, LeadershipSection, PhilosophySection, ContactSection, Footer,
+  Hero, ProfileSection, ExpertiseSection, CareerPreview, TrainingPreview,
+  LeadershipSection, PhilosophySection, ContactInvite,
 } from "@/components/portfolio/Sections";
 import { contact } from "@/data/portfolioData";
 
 const title = "Sejan Kapri | Educator, Trainer & Academic Leader";
 const description =
-  "Explore the professional portfolio of Sejan Kapri, featuring academic experience, teacher training, educational research, professional expertise, and academic leadership in Nepal.";
+  "Explore Sejan Kapri's professional portfolio, including academic experience, teacher training, educational research, social sciences, and academic leadership in Nepal.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,20 +43,14 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-background focus:p-2">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <AboutSection />
-        <ExpertiseSection />
-        <CareerTimeline />
-        <TrainingSection />
-        <ResearchSection />
-        <LeadershipSection />
-        <PhilosophySection />
-        <ContactSection />
-      </main>
-      <Footer />
+      <Hero />
+      <ProfileSection />
+      <ExpertiseSection />
+      <CareerPreview />
+      <TrainingPreview />
+      <LeadershipSection />
+      <PhilosophySection />
+      <ContactInvite />
     </>
   );
 }
